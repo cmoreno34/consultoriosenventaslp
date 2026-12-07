@@ -211,7 +211,7 @@ def pagina(ruta: str, titulo: str, descripcion: str, cuerpo: str, ld: dict | Non
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=13">{ld_txt}
+<link rel="stylesheet" href="/assets/css/style.css?v=14">{ld_txt}
 </head>
 <body>
 {cabecera(ruta)}
@@ -389,7 +389,7 @@ PAGINAS["/"] = (
     {tarjeta_enlace("/consultorios/", "Los consultorios", "De 22 a 32 m², sin divisiones para adaptarlos a tu especialidad.", "consultorio.webp", "Consultorio médico")}
     {tarjeta_enlace("/hospital/", "El hospital", "Quirófanos, urgencias 24 h, UCI, laboratorio e imagenología en la misma torre.", "quirofano.webp", "Quirófano 50 Doctors")}
     {tarjeta_enlace("/ubicacion/", "La ubicación", "Av. Paseo de los Horizontes 500, zona Horizontes, con 350 cajones.", "torre-slp.webp", "Torre 50 Doctors SLP")}
-    {tarjeta_enlace("/venta-y-promociones/", "Venta y promociones", "Las promociones vigentes y cómo apartar tu consultorio.", "terreno-hoy.webp", "Máquinas moviendo tierra en el terreno del hospital 50 Doctors SLP")}
+    {tarjeta_enlace("/venta-y-promociones/", "Venta y promociones", "Las promociones vigentes y cómo apartar tu consultorio.", "obra-2026-12-07-2.webp", "Buldócer moviendo tierra en la obra del hospital 50 Doctors SLP")}
     </div>
   </div>
 </section>
@@ -554,12 +554,22 @@ PAGINAS[PAGINA_PROMOS] = (
 </section>
 <section class="seccion seccion--gris">
   <div class="contenedor">
-    <h2 class="centrado">Así está hoy el terreno</h2>
-    <p class="centrado estrecho">Video real de la obra en Av. Paseo de los Horizontes, grabado el 17 de noviembre de 2026: ya están las máquinas moviendo tierra en el terreno.</p>
-    <figure class="obra-video">
-      <video src="/assets/video/terreno-hoy.mp4" poster="/assets/img/terreno-hoy.webp" width="478" height="850" autoplay muted loop playsinline controls preload="metadata" aria-label="Video de las máquinas trabajando en el terreno del hospital"></video>
-      <figcaption>Movimiento de tierras en el terreno · 17 nov 2026</figcaption>
-    </figure>
+    <h2 class="centrado">Estado de la obra</h2>
+    <p class="centrado estrecho">Videos reales de la obra en Av. Paseo de los Horizontes, grabados el 7 de diciembre de 2026: sigue el movimiento de tierras y el terreno ya está cercado.</p>
+    <div class="obra-videos">
+      <figure class="obra-video">
+        <video src="/assets/video/obra-2026-12-07-2.mp4" poster="/assets/img/obra-2026-12-07-2.webp" width="478" height="850" autoplay muted loop playsinline controls preload="metadata" aria-label="Video del buldócer moviendo tierra en la obra del hospital"></video>
+        <figcaption>Movimiento de tierras · 7 dic 2026</figcaption>
+      </figure>
+      <figure class="obra-video">
+        <video src="/assets/video/obra-2026-12-07-3.mp4" poster="/assets/img/obra-2026-12-07-3.webp" width="478" height="850" muted loop playsinline controls preload="metadata" aria-label="Video del terreno removido junto a Av. Paseo de los Horizontes"></video>
+        <figcaption>Terreno removido junto a la avenida · 7 dic 2026</figcaption>
+      </figure>
+      <figure class="obra-video">
+        <video src="/assets/video/obra-2026-12-07-1.mp4" poster="/assets/img/obra-2026-12-07-1.webp" width="478" height="850" muted loop playsinline controls preload="metadata" aria-label="Video del terreno cercado con la lona del hospital 50 Doctors"></video>
+        <figcaption>Terreno cercado con la lona del hospital · 7 dic 2026</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 <section class="seccion">
