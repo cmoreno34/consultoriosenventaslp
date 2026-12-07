@@ -373,7 +373,7 @@ PAGINAS["/"] = (
   <div class="contenedor portada__texto">
     <p class="etiqueta">Venta y promociones · San Luis Potosí</p>
     <h1>Consultorios médicos en venta en San Luis Potosí, en una torre con hospital propio</h1>
-    <p class="portada__sub">Quirófanos, urgencias 24 h y terapia intensiva en tu mismo edificio. {DIRECCION}. La construcción está por comenzar: es el momento de elegir tu ubicación.</p>
+    <p class="portada__sub">Quirófanos, urgencias 24 h y terapia intensiva en tu mismo edificio. {DIRECCION}. La obra ya está en marcha: es el momento de elegir tu ubicación.</p>
     <div class="botones">
       <a class="boton" data-formulario href="/#contacto">Pedir información</a>
       <a class="boton boton--claro" data-whatsapp href="/#contacto">Escribir por WhatsApp</a>
@@ -538,7 +538,7 @@ PAGINAS[PAGINA_PROMOS] = (
     "Venta de consultorios médicos y promociones en San Luis Potosí · 50 Doctors SLP",
     "Consultorios médicos en venta en la torre 50 Doctors de San Luis Potosí, con promociones de enganche y meses sin intereses. Elige la mejor ubicación y aparta con facilidades de pago.",
     titular("Venta y promociones", "Tu consultorio, a tu alcance",
-            "La construcción está por comenzar: comprar ahora te permite elegir la mejor ubicación dentro de la torre y aprovechar las promociones vigentes.",
+            "La obra ya está en marcha: comprar ahora te permite elegir la mejor ubicación dentro de la torre y aprovechar las promociones vigentes.",
             "torre-slp.webp", "Torre 50 Doctors SLP", 1600, 1313)
     + _promo_destacada()
     + """
@@ -730,7 +730,7 @@ PREGUNTAS = [
      "Para cualquier especialidad médica, incluida la odontología. Como se entregan sin divisiones, "
      "te proponemos distribuciones según lo que necesite tu consulta."),
     ("¿En qué fase está el proyecto?",
-     "Los consultorios ya están a la venta y la construcción está por comenzar. Comprar ahora permite "
+     "Los consultorios ya están a la venta y la obra está en marcha. Comprar ahora permite "
      "elegir la mejor ubicación dentro de la torre. Tu asesor te da el calendario de obra y de entrega."),
     ("¿Cómo aparto mi consultorio?",
      "Pides información, eliges con tu asesor el consultorio que encaja con tu especialidad y lo "
