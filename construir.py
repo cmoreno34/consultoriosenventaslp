@@ -211,7 +211,7 @@ def pagina(ruta: str, titulo: str, descripcion: str, cuerpo: str, ld: dict | Non
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=14">{ld_txt}
+<link rel="stylesheet" href="/assets/css/style.css?v=15">{ld_txt}
 </head>
 <body>
 {cabecera(ruta)}
@@ -569,6 +569,18 @@ PAGINAS[PAGINA_PROMOS] = (
         <video src="/assets/video/obra-2026-12-07-1.mp4" poster="/assets/img/obra-2026-12-07-1.webp" width="478" height="850" muted loop playsinline controls preload="metadata" aria-label="Video del terreno cercado con la lona del hospital 50 Doctors"></video>
         <figcaption>Terreno cercado con la lona del hospital · 7 dic 2026</figcaption>
       </figure>
+    </div>
+    <h3 class="centrado obra-historico">Avances anteriores</h3>
+    <p class="centrado estrecho"><strong>17 de noviembre de 2026.</strong> Llegan las máquinas y empieza el movimiento de tierras.</p>
+    <figure class="obra-video">
+      <video src="/assets/video/terreno-hoy.mp4" poster="/assets/img/terreno-hoy.webp" width="478" height="850" muted loop playsinline controls preload="metadata" aria-label="Video de las máquinas trabajando en el terreno del hospital el 17 de noviembre"></video>
+      <figcaption>Movimiento de tierras en el terreno · 17 nov 2026</figcaption>
+    </figure>
+    <p class="centrado estrecho obra-historico__fecha"><strong>Octubre de 2026.</strong> La valla ya está puesta y se hacen los estudios del suelo.</p>
+    <div class="obra">
+      <figure><img src="/assets/img/valla-obra.webp" alt="Valla de obra «Venta de consultorios» en el terreno" width="848" height="480" loading="lazy"><figcaption>La valla de obra, en la avenida · oct 2026</figcaption></figure>
+      <figure><img src="/assets/img/estudio-suelo.webp" alt="Perforadora haciendo el estudio del suelo en el terreno" width="848" height="480" loading="lazy"><figcaption>Estudios del suelo, antes de arrancar la obra · oct 2026</figcaption></figure>
+      <figure><img src="/assets/img/terreno-aereo.webp" alt="Vista aérea del terreno del hospital y la avenida" width="848" height="480" loading="lazy"><figcaption>El terreno desde el aire · oct 2026</figcaption></figure>
     </div>
   </div>
 </section>

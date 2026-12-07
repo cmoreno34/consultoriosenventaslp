@@ -309,6 +309,8 @@ section[id] { scroll-margin-top: 76px; }
 .obra-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1020px; margin: 26px auto 0; }
 .obra-videos .obra-video { margin: 0; max-width: none; }
 @media (max-width: 760px) { .obra-videos { grid-template-columns: 1fr; max-width: 360px; } }
+.obra-historico { margin: 56px 0 6px; padding-top: 36px; border-top: 1px solid var(--borde); }
+.obra-historico__fecha { margin-top: 40px; }
 
 /* Preguntas frecuentes (12-oct). */
 .faq { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); margin-bottom: 10px; box-shadow: var(--sombra); }
