@@ -365,14 +365,14 @@ def _redireccion(destino: str) -> str:
 PAGINAS: dict[str, tuple[str, str, str, dict | None]] = {}
 
 PAGINAS["/"] = (
-    "Consultorios médicos en venta en San Luis Potosí · Torre con hospital · 50 Doctors SLP",
-    "Consultorios médicos en venta en San Luis Potosí, en una torre con hospital propio: quirófanos, urgencias 24 h, terapia intensiva e imagenología. Av. Paseo de los Horizontes 500. Venta y promociones.",
+    "Consultorios en venta en San Luis Potosí · Torre médica con hospital · 50 Doctors SLP",
+    "Consultorios en venta en San Luis Potosí, en una torre médica con hospital propio: quirófanos, urgencias 24 h, terapia intensiva e imagenología. Av. Paseo de los Horizontes 500. Venta y promociones.",
     f"""<section class="portada">
   <img class="portada__foto" src="/assets/img/torre-slp.webp" alt="Render de la torre médica 50 Doctors Hospital en San Luis Potosí" width="1600" height="1313" fetchpriority="high">
   <div class="portada__velo"></div>
   <div class="contenedor portada__texto">
     <p class="etiqueta">Venta y promociones · San Luis Potosí</p>
-    <h1>Consultorios médicos en venta en San Luis Potosí, en una torre con hospital propio</h1>
+    <h1>Consultorios en venta en San Luis Potosí: torre médica con hospital propio</h1>
     <p class="portada__sub">Quirófanos, urgencias 24 h y terapia intensiva en tu mismo edificio. {DIRECCION}. La obra ya está en marcha: es el momento de elegir tu ubicación.</p>
     <div class="botones">
       <a class="boton" data-formulario href="/#contacto">Pedir información</a>
