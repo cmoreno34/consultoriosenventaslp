@@ -396,3 +396,17 @@ section[id] { scroll-margin-top: 76px; }
 .prensa__medio { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--azul); margin-bottom: .3em; }
 .prensa__titular { display: block; font-weight: 600; line-height: 1.35; }
 .prensa__titular::after { content: " ↗"; color: var(--azul); }
+
+/* Promo con video y felicitación del día (12-dic-2026). */
+.promo__intro { font-size: 1.1rem; margin: 0 0 18px; }
+.promo__plan strong { white-space: nowrap; min-width: auto; flex-shrink: 0; }
+video.promo__img { display: block; aspect-ratio: 1 / 1; background: #000; }
+.felicitacion { background: #BFC5F8; }
+.felicitacion__fila { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 40px; align-items: center; }
+.felicitacion__img { width: 100%; height: auto; border-radius: var(--radio); box-shadow: var(--sombra); }
+.felicitacion h2 { color: var(--azul-oscuro); margin: .2em 0 .4em; }
+@media (max-width: 760px) { .felicitacion__fila { grid-template-columns: 1fr; gap: 22px; text-align: center; } .felicitacion__img { max-width: 380px; margin: 0 auto; } }
+/* Video horizontal de dron y dos fotos (dic-2026). */
+.obra-video--ancho { max-width: 860px; }
+.obra-video--ancho video { aspect-ratio: 16 / 9; }
+@media (min-width: 800px) { .obra.obra--dos { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin-left: auto; margin-right: auto; } }

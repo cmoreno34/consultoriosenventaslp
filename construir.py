@@ -211,7 +211,7 @@ def pagina(ruta: str, titulo: str, descripcion: str, cuerpo: str, ld: dict | Non
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=15">{ld_txt}
+<link rel="stylesheet" href="/assets/css/style.css?v=17">{ld_txt}
 </head>
 <body>
 {cabecera(ruta)}
@@ -275,17 +275,21 @@ def tarjeta_enlace(href: str, titulo: str, texto: str, foto: str, alt: str) -> s
 # la quita.
 PAGINA_PROMOS = "/venta-y-promociones/"
 PROMO: dict | None = {
-    "nombre": "¡El mejor fin!",
-    "hasta": "2026-11-20",
-    "vigencia": "Del 6 al 20 de noviembre de 2026",
-    "imagen": "promo-mejor-fin.webp",       # 676×868
-    "mini": "promo-mejor-fin-mini.webp",    # 360×462, la del flotante
-    "alt": "Promoción ¡El mejor fin!: 15% de enganche con 30 meses sin intereses o 0% de enganche con 24 meses sin intereses. Vigencia del 6 al 20 de noviembre de 2026.",
+    # Anterior: «¡El mejor fin!» 6–20 nov 2026 (15 % enganche/30 MSI o 0 %/24 MSI).
+    "nombre": "Promo de cierre de año",
+    "hasta": "2026-12-31",
+    "vigencia": "Al apartar tu consultorio antes del 31 de diciembre de 2026",
+    "texto": "¡Llega una oportunidad única para estrenar tu consultorio antes de que cierre el año! ¿Estabas esperando una señal para apartar tu consultorio? ¡Aquí la tienes!",
+    "video": "promo-cierre-2026.mp4",        # 720×720, sale en lugar de la imagen
+    "imagen": "promo-cierre-2026.webp",       # 720×720, póster del video
+    "imagen_wh": (720, 720),
+    "mini": "promo-cierre-2026-mini.webp",    # 360×360, la del flotante
+    "mini_wh": (360, 360),
+    "alt": "Promo de cierre de año 2026: 2 años de estacionamiento gratis en nuestro hospital 50 Doctors al apartar tu consultorio antes del 31 de diciembre.",
     "planes": [
-        ("15%", "de enganche con", "30 meses sin intereses"),
-        ("0%", "de enganche con", "24 meses sin intereses"),
+        ("2 años", "de estacionamiento", "GRATIS en nuestro hospital 50 Doctors"),
     ],
-    "corto": "0% enganche",   # el texto del flotante en el móvil
+    "corto": "estacionamiento gratis",   # el texto del flotante en el móvil
 }
 
 
@@ -301,6 +305,14 @@ def _promo_fin_js() -> str:
     return f"{sig.isoformat()}T00:00:00-06:00"
 
 
+def _promo_visual() -> str:
+    w, h = PROMO.get("imagen_wh", (676, 868))
+    if PROMO.get("video"):
+        return (f'<video class="promo__img" src="/assets/video/{PROMO["video"]}" poster="/assets/img/{PROMO["imagen"]}" '
+                f'width="{w}" height="{h}" autoplay muted loop playsinline controls preload="metadata" aria-label="{PROMO["alt"]}"></video>')
+    return f'<img class="promo__img" src="/assets/img/{PROMO["imagen"]}" alt="{PROMO["alt"]}" width="{w}" height="{h}">'
+
+
 def _promo_destacada() -> str:
     if not _promo_vigente():
         return ""
@@ -311,10 +323,11 @@ def _promo_destacada() -> str:
     return f"""
 <section class="seccion promo" id="promocion" data-promo-hasta="{_promo_fin_js()}">
   <div class="contenedor promo__fila">
-    <img class="promo__img" src="/assets/img/{PROMO['imagen']}" alt="{PROMO['alt']}" width="676" height="868">
+    {_promo_visual()}
     <div class="promo__texto">
       <p class="etiqueta">Promoción vigente</p>
       <h2>{PROMO['nombre']}</h2>
+      {f'<p class="promo__intro">{PROMO["texto"]}</p>' if PROMO.get("texto") else ""}
       <div class="promo__planes">
 {planes}
       </div>
@@ -335,11 +348,41 @@ def _promo_flotante(ruta: str) -> str:
     return f"""
 <div class="promo-flotante" data-promo-hasta="{_promo_fin_js()}" hidden>
   <a href="{PAGINA_PROMOS}#promocion" aria-label="{PROMO['nombre']} {PROMO['vigencia'].lower()}: ver la promoción">
-    <img class="promo-flotante__img" src="/assets/img/{PROMO['mini']}" alt="" width="360" height="462">
+    <img class="promo-flotante__img" src="/assets/img/{PROMO['mini']}" alt="" width="{PROMO.get('mini_wh', (360, 462))[0]}" height="{PROMO.get('mini_wh', (360, 462))[1]}">
     <span class="promo-flotante__movil"><b>{PROMO['nombre']}</b> {PROMO["corto"]} →</span>
   </a>
   <button type="button" class="promo-flotante__cerrar" aria-label="Cerrar la promoción">×</button>
 </div>"""
+
+
+# ── Felicitación del día (CEO 2026-12-12) ──────────────────────────────
+# Sale en la portada solo el día `dia`; el navegador la quita a las 00:00 de
+# México del día siguiente (mismo `data-promo-hasta` que la promo).
+FELICITACION: dict | None = {
+    "dia": "2026-12-12",
+    "imagen": "felicitacion-guadalupe-2026.webp",   # 818×818
+    "titulo": "Feliz día de la Virgen de Guadalupe",
+    "texto": "Este 12 de diciembre, el equipo de 50 Doctors en San Luis Potosí les desea un feliz día a todos los médicos y a sus familias.",
+    "alt": "12 de diciembre, Feliz día de la Virgen de Guadalupe. El equipo de 50 Doctors en San Luis Potosí.",
+}
+
+
+def _felicitacion() -> str:
+    from datetime import date, timedelta
+    if not FELICITACION or date.today().isoformat() > FELICITACION["dia"]:
+        return ""
+    fin = (date.fromisoformat(FELICITACION["dia"]) + timedelta(days=1)).isoformat() + "T00:00:00-06:00"
+    return f"""
+<section class="seccion felicitacion" data-promo-hasta="{fin}">
+  <div class="contenedor felicitacion__fila">
+    <img class="felicitacion__img" src="/assets/img/{FELICITACION['imagen']}" alt="{FELICITACION['alt']}" width="818" height="818">
+    <div>
+      <p class="etiqueta">12 de diciembre</p>
+      <h2>{FELICITACION['titulo']}</h2>
+      <p>{FELICITACION['texto']}</p>
+    </div>
+  </div>
+</section>"""
 
 
 # Direcciones viejas que Google ya conoce: una página mínima que manda a la
@@ -380,6 +423,7 @@ PAGINAS["/"] = (
     </div>
   </div>
 </section>
+{_felicitacion()}
 {CIFRAS}
 <section class="seccion">
   <div class="contenedor">
@@ -389,7 +433,7 @@ PAGINAS["/"] = (
     {tarjeta_enlace("/consultorios/", "Los consultorios", "De 22 a 32 m², sin divisiones para adaptarlos a tu especialidad.", "consultorio.webp", "Consultorio médico")}
     {tarjeta_enlace("/hospital/", "El hospital", "Quirófanos, urgencias 24 h, UCI, laboratorio e imagenología en la misma torre.", "quirofano.webp", "Quirófano 50 Doctors")}
     {tarjeta_enlace("/ubicacion/", "La ubicación", "Av. Paseo de los Horizontes 500, zona Horizontes, con 350 cajones.", "torre-slp.webp", "Torre 50 Doctors SLP")}
-    {tarjeta_enlace("/venta-y-promociones/", "Venta y promociones", "Las promociones vigentes y cómo apartar tu consultorio.", "obra-2026-12-07-2.webp", "Buldócer moviendo tierra en la obra del hospital 50 Doctors SLP")}
+    {tarjeta_enlace("/venta-y-promociones/", "Venta y promociones", "Las promociones vigentes y cómo apartar tu consultorio.", "obra-2026-12-09-1.webp", "Vista aérea de la excavación en la obra del hospital 50 Doctors SLP")}
     </div>
   </div>
 </section>
@@ -555,10 +599,20 @@ PAGINAS[PAGINA_PROMOS] = (
 <section class="seccion seccion--gris">
   <div class="contenedor">
     <h2 class="centrado">Estado de la obra</h2>
-    <p class="centrado estrecho">Videos reales de la obra en Av. Paseo de los Horizontes, grabados el 7 de diciembre de 2026: sigue el movimiento de tierras y el terreno ya está cercado.</p>
+    <p class="centrado estrecho">La obra vista con dron en diciembre de 2026: la excavación del terreno avanza junto a Av. Paseo de los Horizontes.</p>
+    <figure class="obra-video obra-video--ancho">
+      <video src="/assets/video/obra-2026-12-09-dron.mp4" poster="/assets/img/obra-2026-12-09-dron.webp" width="1024" height="576" autoplay muted loop playsinline controls preload="metadata" aria-label="Video con dron de la excavación en la obra del hospital 50 Doctors SLP"></video>
+      <figcaption>Vista con dron de la obra · dic 2026</figcaption>
+    </figure>
+    <div class="obra obra--dos">
+      <figure><img src="/assets/img/obra-2026-12-09-1.webp" alt="Vista aérea cenital de la excavación con buldócer y cargador en la obra" width="1200" height="675" loading="lazy"><figcaption>La excavación desde arriba · dic 2026</figcaption></figure>
+      <figure><img src="/assets/img/obra-2026-12-09-2.webp" alt="Vista aérea de la obra junto al puente de Av. Paseo de los Horizontes" width="1200" height="675" loading="lazy"><figcaption>La obra junto a la avenida · dic 2026</figcaption></figure>
+    </div>
+    <h3 class="centrado obra-historico">Avances anteriores</h3>
+    <p class="centrado estrecho"><strong>7 de diciembre de 2026.</strong> Sigue el movimiento de tierras y el terreno ya está cercado.</p>
     <div class="obra-videos">
       <figure class="obra-video">
-        <video src="/assets/video/obra-2026-12-07-2.mp4" poster="/assets/img/obra-2026-12-07-2.webp" width="478" height="850" autoplay muted loop playsinline controls preload="metadata" aria-label="Video del buldócer moviendo tierra en la obra del hospital"></video>
+        <video src="/assets/video/obra-2026-12-07-2.mp4" poster="/assets/img/obra-2026-12-07-2.webp" width="478" height="850" muted loop playsinline controls preload="metadata" aria-label="Video del buldócer moviendo tierra en la obra del hospital"></video>
         <figcaption>Movimiento de tierras · 7 dic 2026</figcaption>
       </figure>
       <figure class="obra-video">
@@ -570,8 +624,7 @@ PAGINAS[PAGINA_PROMOS] = (
         <figcaption>Terreno cercado con la lona del hospital · 7 dic 2026</figcaption>
       </figure>
     </div>
-    <h3 class="centrado obra-historico">Avances anteriores</h3>
-    <p class="centrado estrecho"><strong>17 de noviembre de 2026.</strong> Llegan las máquinas y empieza el movimiento de tierras.</p>
+    <p class="centrado estrecho obra-historico__fecha"><strong>17 de noviembre de 2026.</strong> Llegan las máquinas y empieza el movimiento de tierras.</p>
     <figure class="obra-video">
       <video src="/assets/video/terreno-hoy.mp4" poster="/assets/img/terreno-hoy.webp" width="478" height="850" muted loop playsinline controls preload="metadata" aria-label="Video de las máquinas trabajando en el terreno del hospital el 17 de noviembre"></video>
       <figcaption>Movimiento de tierras en el terreno · 17 nov 2026</figcaption>
